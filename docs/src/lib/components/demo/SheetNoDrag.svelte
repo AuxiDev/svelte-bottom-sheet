@@ -16,7 +16,7 @@
 		</BottomSheet.Handle>
 		<BottomSheet.Content class="flex justify-center px-6 pb-6">
 			<div class="prose prose-sm w-full max-w-lg">
-				<h2>You can drag almost every part of this sheet!</h2>
+				<BottomSheet.Title>You can drag almost every part of this sheet!</BottomSheet.Title>
 
 				<div
 					class="flex h-50 w-full items-center justify-center rounded-lg border-2 border-dotted border-amber-300 bg-amber-50 p-3 text-center text-sm text-amber-900"

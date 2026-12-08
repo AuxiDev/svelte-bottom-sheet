@@ -19,6 +19,7 @@ export type BottomSheetProps = {
 	disableClosing?: boolean;
 	closeThreshold?: number;
 	autoCloseThreshold?: number;
+	animateFitContentHeight?: boolean;
 	snapPoints?: number[];
 	maxDragPoint?: number;
 	fitContent?: boolean;
@@ -38,6 +39,8 @@ export type BottomSheetProps = {
 	onsheetdrag?: () => void;
 	onsheetdragstart?: () => void;
 	onsheetdragend?: () => void;
+	onopenfinish?: () => void;
+	onclosefinish?: () => void;
 	onsnap?: (point: number) => void;
 };
 
@@ -75,3 +78,18 @@ export type OverlayProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 export type OverlayPropsWithChild = WithChild<OverlayProps>;
+
+export type TitleProps = HTMLAttributes<HTMLHeadingElement> & {
+	tag?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+	ref?: HTMLHeadingElement | null;
+	children?: Snippet<[]>;
+};
+
+export type TitlePropsWithChild = WithChild<TitleProps>;
+
+export type DescriptionProps = HTMLAttributes<HTMLParagraphElement> & {
+	ref?: HTMLParagraphElement | null;
+	children?: Snippet<[]>;
+};
+
+export type DescriptionPropsWithChild = WithChild<DescriptionProps>;

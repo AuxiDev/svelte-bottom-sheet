@@ -25,6 +25,7 @@
 		disableRubberband = false,
 		disableDragging = false,
 		sheetSideOffset = 0,
+		animateFitContentHeight = true,
 		sheetAnimation = {
 			durationInMs: 500,
 			easing: 'cubic-bezier(0.30, 0.94, 0.6, 1)'
@@ -39,7 +40,9 @@
 		onsheetdrag,
 		onsheetdragstart,
 		onsheetdragend,
-		onsnap
+		onsnap,
+		onopenfinish,
+		onclosefinish
 	}: BottomSheetProps = $props();
 
 	// Internally, the sheet stays longer open to play transition than the outer state
@@ -50,6 +53,8 @@
 
 	let openAnimationFrame = 0;
 	let sheetId = `bottomsheet-${Math.random().toString(36).substring(2, 9)}`;
+	const titleId = `${sheetId}-title`;
+	const descriptionId = `${sheetId}-description`;
 
 	let viewportHeight = $state(0);
 
@@ -70,29 +75,56 @@
 
 	// Observer for height of shheet when fit-content is active
 	$effect(() => {
-		if (!fitContent || !sheetElement) return;
+		const element = sheetElement;
+		if (!fitContent || !element) return;
 
-		const observer = new ResizeObserver(([entry]) => {
-			if (entry) {
-				const isSidePosition = position === 'left' || position === 'right';
+		const isSide = position === 'left' || position === 'right';
+		const dimension = isSide ? 'width' : 'height';
 
-				if (isSidePosition) {
-					maxHeightInPx = entry.borderBoxSize[0]?.inlineSize ?? entry.contentRect.width;
-				} else {
-					maxHeightInPx = entry.borderBoxSize[0]?.blockSize ?? entry.contentRect.height;
-				}
-			}
+		let previousSize: number | undefined;
+		let animation: Animation | undefined;
+
+		// We observe the size of the sheet
+		// The maxHeight of the sheet is set to none when fitContent is active, so we get updates
+		// when the content changes
+		const observer = new ResizeObserver(() => {
+			if (animation?.playState === 'running') return;
+
+			// Get the previous sheet size
+			const from = previousSize;
+			// Get the new sheet size
+			const to = isSide ? element.offsetWidth : element.offsetHeight;
+			previousSize = to;
+
+			if (from === undefined || from === to) return;
+			if (!animateFitContentHeight) return;
+
+			const { durationInMs, easing } = sheetAnimation;
+			// Animate the height
+			animation = element.animate(
+				{ [dimension]: [`${from}px`, `${to}px`] },
+				{ duration: durationInMs, easing }
+			);
 		});
 
-		observer.observe(sheetElement);
-		return () => observer.disconnect();
+		observer.observe(element, { box: 'border-box' });
+
+		return () => {
+			observer.disconnect();
+			animation?.cancel();
+		};
 	});
 
 	let maxHeightInPx = $derived.by(() => {
-		if (maxHeight > 1) {
-			return maxHeight;
+		const isSidePosition = position === 'left' || position === 'right';
+
+		const heightLimit = viewportHeight;
+		// When fitViewport is on, limit the sheets height to the max viewport height. If it needs to fit above it, it will also get scrollable
+		if (fitContent) {
+			return heightLimit;
+		} else if (maxHeight > 1) {
+			return Math.min(maxHeight, heightLimit);
 		} else {
-			const isSidePosition = position === 'left' || position === 'right';
 			const currentWidth = innerWidth.current ?? 0;
 			const dimension = isSidePosition ? currentWidth : viewportHeight;
 
@@ -169,7 +201,6 @@
 		get isClosingDisabled() {
 			return disableClosing;
 		},
-
 		get autoCloseThreshold() {
 			return convertedAutoCloseTreshold;
 		},
@@ -221,6 +252,8 @@
 		get sheetElement() {
 			return sheetElement;
 		},
+		titleId,
+		descriptionId,
 		setSheetElement: (newElement: HTMLDivElement | null) => (sheetElement = newElement),
 		setContentElement: (newElement: HTMLDivElement | null) => (contentElement = newElement),
 		setSheetOffset: (offsetInPx) => (sheetOffsetInPx = offsetInPx),
@@ -229,6 +262,7 @@
 		finalCloseSheet: () => {
 			isSheetOpenInternal = false;
 			unregisterOpenSheet(sheetId);
+			onclosefinish?.();
 		},
 		toggleSheet: () => {
 			isSheetOpen = !isSheetOpen;
@@ -244,6 +278,9 @@
 		},
 		onSheetDragEnd: () => {
 			onsheetdragend?.();
+		},
+		onOpenFinish: () => {
+			onopenfinish?.();
 		}
 	});
 </script>

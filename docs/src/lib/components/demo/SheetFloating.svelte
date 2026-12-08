@@ -16,12 +16,11 @@
 			<div class="prose prose-sm max-w-125">
 				<p class="text-xs font-semibold tracking-wider text-gray-500 uppercase">Design details</p>
 
-				<h2>A little space makes a difference</h2>
-
-				<p>
+				<BottomSheet.Title>A little space makes a difference</BottomSheet.Title>
+				<BottomSheet.Description>
 					A floating sheet sits slightly away from the edge of the screen, creating a sense of depth
 					and separation from the underlying page.
-				</p>
+				</BottomSheet.Description>
 
 				<h3>What makes it float?</h3>
 

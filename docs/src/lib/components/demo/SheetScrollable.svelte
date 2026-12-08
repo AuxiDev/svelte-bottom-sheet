@@ -20,10 +20,11 @@
 		</BottomSheet.Handle>
 
 		<BottomSheet.Content class="px-6 pb-6">
-			<p>
+			<BottomSheet.Title>Scrollable sheet</BottomSheet.Title>
+			<BottomSheet.Description>
 				A scrollable sheet can also be scrollable when not at the top-most snappoint! Toggle to try.
 				(use a touch device)
-			</p>
+			</BottomSheet.Description>
 			<button
 				onclick={toggleSnappoints}
 				class="mt-4 mb-4 rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"

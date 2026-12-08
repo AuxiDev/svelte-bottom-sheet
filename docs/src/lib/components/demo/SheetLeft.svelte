@@ -10,13 +10,13 @@
 	<BottomSheet.Sheet class="h-full rounded-r-2xl bg-white shadow-sheet-top">
 		<BottomSheet.Content class="flex justify-center py-6 pb-6">
 			<div class="prose prose-sm max-w-125">
-				<h2>Make room for more</h2>
-				<p>
+				<BottomSheet.Title>Make room for more</BottomSheet.Title>
+				<BottomSheet.Description>
 					Left sheets slide in from the side, giving you space to present supplementary content
 					without navigating away from the current page. They are especially useful for interfaces
 					where users need to explore, adjust or reference information while keeping the main
 					content in view.
-				</p>
+				</BottomSheet.Description>
 
 				<h3>When to use a left sheet</h3>
 				<ul>

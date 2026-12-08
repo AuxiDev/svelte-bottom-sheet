@@ -16,8 +16,10 @@
 		</BottomSheet.Handle>
 		<BottomSheet.Content class="flex justify-center px-6 pb-6">
 			<div class="prose prose-sm max-w-125">
-				<h2>This is one sheet!</h2>
-				<p>But you can actually have multiple sheets open at the same time!</p>
+				<BottomSheet.Title>This is one sheet!</BottomSheet.Title>
+				<BottomSheet.Description>
+					But you can actually have multiple sheets open at the same time!
+				</BottomSheet.Description>
 
 				<button
 					class="h-10 rounded-lg bg-gray-900 px-4 text-sm font-medium text-white"
@@ -35,8 +37,8 @@
 		</BottomSheet.Handle>
 		<BottomSheet.Content class="flex justify-center px-6 pb-6">
 			<div class="prose prose-sm max-w-125">
-				<h2>Wow! I'm sheet nr. 2!</h2>
-				<p>I can put even more information on one page now!</p>
+				<BottomSheet.Title>Wow! I'm sheet nr. 2!</BottomSheet.Title>
+				<BottomSheet.Description>I can put even more information on one page now!</BottomSheet.Description>
 			</div>
 		</BottomSheet.Content>
 	</BottomSheet.Sheet>

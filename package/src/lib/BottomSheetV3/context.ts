@@ -32,6 +32,10 @@ export interface SheetContextType {
 	setContentElement: (newElement: HTMLDivElement | null) => void;
 	setSheetElement: (newElement: HTMLDivElement | null) => void;
 
+	// Ids
+	titleId: string;
+	descriptionId: string;
+
 	// Functions
 	setSheetOffset: (offsetInPx: number) => void;
 	closeSheet: () => void;
@@ -41,6 +45,7 @@ export interface SheetContextType {
 	onSheetDrag: () => void;
 	onSheetDragStart: () => void;
 	onSheetDragEnd: () => void;
+	onOpenFinish: () => void;
 }
 
 export const [getSheetContext, setSheetContext] = createContext<SheetContextType>();

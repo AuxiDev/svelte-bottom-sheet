@@ -14,11 +14,11 @@
 		</BottomSheet.Handle>
 		<BottomSheet.Content class="flex justify-center px-6 pb-6">
 			<div class="prose prose-sm max-w-125">
-				<h2>Meet the Sheet</h2>
-				<p>
+				<BottomSheet.Title>Meet the Sheet</BottomSheet.Title>
+				<BottomSheet.Description>
 					Sheets reveal useful content without taking users away from the page. They provide extra
 					space for what matters right now.
-				</p>
+				</BottomSheet.Description>
 
 				<h3>What are they good for?</h3>
 				<ul>

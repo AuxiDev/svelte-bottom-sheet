@@ -1,17 +1,21 @@
 # API Reference
 
-The Bottom Sheet API consists of a root component that manages state and behavior, along with components for the sheet, trigger, content, handle and overlay.
+The Bottom Sheet API consists of a root component that manages state and behavior, along with components for the sheet, trigger, content, handle, overlay, title and description.
 
 ## Components
 
-| Component | Description                               |
-| --------- | ----------------------------------------- |
-| `Root`    | Configures and controls the bottom sheet. |
-| `Sheet`   | Defines the sheet container.              |
-| `Trigger` | Opens or toggles the sheet.               |
-| `Content` | Contains the sheet's main content.        |
-| `Handle`  | Provides a draggable handle.              |
-| `Overlay` | Renders the backdrop behind the sheet.    |
+| Component     | Description                                         |
+| ------------- | --------------------------------------------------- |
+| `Root`        | Configures and controls the bottom sheet.           |
+| `Sheet`       | Defines the sheet container.                        |
+| `Trigger`     | Opens or toggles the sheet.                         |
+| `Content`     | Contains the sheet's main content.                  |
+| `Handle`      | Provides a draggable handle.                        |
+| `Overlay`     | Renders the backdrop behind the sheet.              |
+| `Title`       | Provides the sheet's accessible name and a heading. |
+| `Description` | Provides the sheet's accessible description.        |
+
+`Title` and `Description` automatically connect to their parent sheet through `aria-labelledby` and `aria-describedby`. Add them inside the sheet when a heading and descriptive text are appropriate.
 
 ## Root props
 
@@ -19,18 +23,19 @@ The Bottom Sheet API consists of a root component that manages state and behavio
 
 ### State and layout
 
-| Prop                 | Type            | Default    | Description                                                                                              |
-| -------------------- | --------------- | ---------- | -------------------------------------------------------------------------------------------------------- |
-| `isSheetOpen`        | `boolean`       | `false`    | Controls whether the sheet is open. Supports two-way binding. (**bind:**)                                |
-| `position`           | `SheetPosition` | `'bottom'` | The edge from which the sheet appears.                                                                   |
-| `maxHeight`          | `number*`       | `0.9`      | Maximum sheet height.                                                                                    |
-| `snapPoints`         | `number[]`      | `[1]`      | Points to snap to after letting go.                                                                      |
-| `startingSnapPoint`  | `number`        | -          | Initial snap point; must match a configured point.                                                       |
-| `fitContent`         | `boolean`       | `false`    | Sizes the sheet to its content. (Counting height of `BottomSheet.Sheet`. **Will overwrite `maxHeight`**) |
-| `sheetSideOffset`    | `number*`       | `0`        | Offset from the edge where the sheet opens.                                                              |
-| `maxDragPoint`       | `number*`       | `-0.1`     | Maxium point you can drag to.                                                                            |
-| `closeThreshold`     | `number*`       | `0.8`      | Point to which you have to drag to to close the sheet.                                                   |
-| `autoCloseThreshold` | `number*`       | `0`        | Point after which the sheet automatically closes. Set to `0` to disable automatic closing.               |
+| Prop                      | Type            | Default    | Description                                                                                                   |
+| ------------------------- | --------------- | ---------- | ------------------------------------------------------------------------------------------------------------- |
+| `isSheetOpen`             | `boolean`       | `false`    | Controls whether the sheet is open. Supports two-way binding. (**bind:**)                                     |
+| `position`                | `SheetPosition` | `'bottom'` | The edge from which the sheet appears.                                                                        |
+| `maxHeight`               | `number*`       | `0.9`      | Maximum sheet height.                                                                                         |
+| `snapPoints`              | `number[]`      | `[1]`      | Points to snap to after letting go.                                                                           |
+| `startingSnapPoint`       | `number`        | -          | Initial snap point; must match a configured point.                                                            |
+| `fitContent`              | `boolean`       | `false`    | Sizes the sheet to its content. (Counting height of `BottomSheet.Sheet`. **Will overwrite `maxHeight`**)      |
+| `sheetSideOffset`         | `number*`       | `0`        | Offset from the edge where the sheet opens.                                                                   |
+| `maxDragPoint`            | `number*`       | `-0.1`     | Maxium point you can drag to.                                                                                 |
+| `closeThreshold`          | `number*`       | `0.8`      | Point to which you have to drag to to close the sheet.                                                        |
+| `autoCloseThreshold`      | `number*`       | `0`        | Point after which the sheet automatically closes. Set to `0` to disable automatic closing.                    |
+| `animateFitContentHeight` | `boolean`       | `true`     | When the option `fitContent` is enabled and the content-height changes, you can choose to animate the height. |
 
 #### Numeric values
 
@@ -86,21 +91,46 @@ Both accept the following optional properties:
 | `onsheetdrag`      | `() => void`              | Fires during dragging.                        |
 | `onsheetdragend`   | `() => void`              | Fires when dragging ends.                     |
 | `onsnap`           | `(point: number) => void` | Fires when the sheet settles on a snap point. |
+| `onopenfinish`     | `() => void`              | Fires when the sheet open animation ends.     |
+| `onclosefinish`    | `() => void`              | Fires when the sheet close animation ends.    |
 
 ## Components
 
-The package exports six components.
+The package exports eight components.
 
 ### Component summary
 
-| Component | Base props              | Underlying element  |
-| --------- | ----------------------- | ------------------- |
-| `Root`    | `BottomSheetProps`      | -                   |
-| `Sheet`   | `SheetPropsWithChild`   | `HTMLDivElement`    |
-| `Trigger` | `TriggerPropsWithChild` | `HTMLButtonElement` |
-| `Content` | `ContentPropsWithChild` | `HTMLDivElement`    |
-| `Handle`  | `HandlePropsWithChild`  | `HTMLDivElement`    |
-| `Overlay` | `OverlayPropsWithChild` | `HTMLDivElement`    |
+| Component     | Base props                  | Underlying element          |
+| ------------- | --------------------------- | --------------------------- |
+| `Root`        | `BottomSheetProps`          | -                           |
+| `Sheet`       | `SheetPropsWithChild`       | `HTMLDivElement`            |
+| `Trigger`     | `TriggerPropsWithChild`     | `HTMLButtonElement`         |
+| `Content`     | `ContentPropsWithChild`     | `HTMLDivElement`            |
+| `Handle`      | `HandlePropsWithChild`      | `HTMLDivElement`            |
+| `Overlay`     | `OverlayPropsWithChild`     | `HTMLDivElement`            |
+| `Title`       | `TitlePropsWithChild`       | Heading element (`h1`-`h6`) |
+| `Description` | `DescriptionPropsWithChild` | `HTMLParagraphElement`      |
+
+### `TitlePropsWithChild`
+
+Extends `HTMLAttributes<HTMLHeadingElement>`.
+
+| Prop       | Type                                          | Default | Description                                 |
+| ---------- | --------------------------------------------- | ------- | ------------------------------------------- |
+| `tag`      | <code>h1 \| h2 \| h3 \| h4 \| h5 \| h6</code> | `h2`    | Heading element used for the sheet title.   |
+| `children` | `Snippet<[]>`                                 | -       | Optional snippet rendered inside the title. |
+| `ref`      | `HTMLHeadingElement / null`                   | -       | Optional reference to the heading element.  |
+| `child`    | `Snippet<[{ props: Record<string, any> }]>`   | -       | Custom-rendering snippet.                   |
+
+### `DescriptionPropsWithChild`
+
+Extends `HTMLAttributes<HTMLParagraphElement>`.
+
+| Prop       | Type                                        | Description                                     |
+| ---------- | ------------------------------------------- | ----------------------------------------------- |
+| `children` | `Snippet<[]>`                               | Optional snippet rendered inside the paragraph. |
+| `ref`      | `HTMLParagraphElement / null`               | Optional reference to the paragraph element.    |
+| `child`    | `Snippet<[{ props: Record<string, any> }]>` | Custom-rendering snippet.                       |
 
 ### `SheetPropsWithChild`
 
@@ -157,7 +187,16 @@ Extends `HTMLAttributes<HTMLDivElement>`.
 Import components individually or use the compound `BottomSheet` export.
 
 ```ts
-import { Root, Sheet, Trigger, Content, Handle, Overlay } from 'svelte-bottom-sheet';
+import {
+	Root,
+	Sheet,
+	Trigger,
+	Content,
+	Handle,
+	Overlay,
+	Title,
+	Description
+} from 'svelte-bottom-sheet';
 // or
 import { BottomSheet } from 'svelte-bottom-sheet';
 // or
@@ -171,7 +210,10 @@ The compound export exposes the same components as properties:
 	<BottomSheet.Trigger>Open sheet</BottomSheet.Trigger>
 	<BottomSheet.Sheet>
 		<BottomSheet.Handle />
-		<BottomSheet.Content>Sheet content</BottomSheet.Content>
+		<BottomSheet.Content>
+			<BottomSheet.Title>Sheet title</BottomSheet.Title>
+			<BottomSheet.Description>Briefly describe the sheet content.</BottomSheet.Description>
+		</BottomSheet.Content>
 	</BottomSheet.Sheet>
 	<BottomSheet.Overlay />
 </BottomSheet.Root>
@@ -194,6 +236,10 @@ The package exports these public types:
 - `ContentPropsWithChild`
 - `HandlePropsWithChild`
 - `OverlayPropsWithChild`
+- `TitleProps`
+- `TitlePropsWithChild`
+- `DescriptionProps`
+- `DescriptionPropsWithChild`
 - `GripProps`
 - `GripPropsWithChild`
 - `SheetContextType`
@@ -203,6 +249,8 @@ The package exports these public types:
 - `TypeOfHandle`
 - `TypeOfOverlay`
 - `TypeOfTrigger`
+- `TypeOfTitle`
+- `TypeOfDescription`
 
 The `WithChild` types extend their corresponding component prop types with an optional custom-rendering snippet. The `TypeOf...` aliases represent the component types themselves.
 

@@ -14,8 +14,10 @@
 
 		<BottomSheet.Content class="flex justify-center px-6 pb-6">
 			<div class="prose prose-sm max-w-125">
-				<h2>Meet the Sheet</h2>
-				<p>HI! I am a sheet with snappoints. I can also be scrollable while being snappable!</p>
+				<BottomSheet.Title>Meet the Sheet</BottomSheet.Title>
+				<BottomSheet.Description>
+					Hi! I am a sheet with snap points. I can also be scrollable while being snappable!
+				</BottomSheet.Description>
 			</div>
 		</BottomSheet.Content>
 	</BottomSheet.Sheet>

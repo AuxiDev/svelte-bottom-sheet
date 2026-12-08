@@ -39,6 +39,8 @@ Import `BottomSheet` to build your sheet. The root manages state and behavior, w
 - **`Handle`** - Provides a drag target and keyboard resize control.
 - **`Content`** - Holds the sheet's content.
 - **`Overlay`** - Displays the backdrop behind the sheet.
+- **`Title`** - Accessible Title component for the sheet.
+- **`Description`** - Accessible Description component for the sheet.
 
 Each component has a focused responsibility, allowing you to customize the composition without relying on a single monolithic component.
 
@@ -47,7 +49,16 @@ Each component has a focused responsibility, allowing you to customize the compo
 Import components individually or use the compound `BottomSheet` export.
 
 ```ts
-import { Root, Sheet, Trigger, Content, Handle, Overlay } from 'svelte-bottom-sheet';
+import {
+	Root,
+	Sheet,
+	Trigger,
+	Content,
+	Handle,
+	Overlay,
+	Title,
+	Description
+} from 'svelte-bottom-sheet';
 // or
 import { BottomSheet } from 'svelte-bottom-sheet';
 // or

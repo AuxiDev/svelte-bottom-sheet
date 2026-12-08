@@ -10,12 +10,12 @@
 	<BottomSheet.Sheet class="rounded-b-2xl bg-white shadow-sheet-top">
 		<BottomSheet.Content class="px-6 py-8">
 			<div class="mx-auto prose prose-sm max-w-125 text-center">
-				<h2>Well, hello up there.</h2>
-				<p>
+				<BottomSheet.Title>Well, hello up there.</BottomSheet.Title>
+				<BottomSheet.Description>
 					Top sheets slide down from above, making them perfect for announcements, quick actions,
 					and little surprises. Think of them as your interface giving you a friendly tap on the
 					shoulder - without interrupting your entire day.
-				</p>
+				</BottomSheet.Description>
 				<p>
 					<strong>Breaking news:</strong> You're doing great. Carry on.
 				</p>

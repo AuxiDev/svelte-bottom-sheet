@@ -469,8 +469,11 @@
 
 	const handleTransitionEnd = () => {
 		// If they have the same value, it means the sheet is at the bottom and should close finally
+
 		if (sheetContext.sheetOffsetInPx >= sheetContext.maxHeightInPx) {
 			sheetContext.finalCloseSheet();
+		} else {
+			sheetContext.onOpenFinish();
 		}
 	};
 
@@ -491,6 +494,7 @@
 	  Handles on different styles for the different positions the bottom sheet could have.
 	*/
 	const getPositionStyle = () => {
+		// Limit fitContent sheets to the max viewport height
 		const maxDimension = `${sheetContext.maxHeightInPx}px`;
 		const offsetInPx = sheetContext.sheetOffsetInPx;
 		const dimension = sheetContext.fitContent ? 'fit-content' : '100%';
@@ -549,6 +553,8 @@
 				'data-state': sheetContext.isSheetOpenInternal ? 'open' : 'closed',
 				'data-modal': String(isModal),
 				'data-gesture': sheetGestureMode,
+				'aria-labelledby': sheetContext.titleId,
+				'aria-describedby': sheetContext.descriptionId,
 				style: {
 					position: 'fixed',
 					display: 'flex',

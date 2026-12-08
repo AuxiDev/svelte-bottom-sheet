@@ -13,12 +13,12 @@
 		</BottomSheet.Handle>
 		<BottomSheet.Content class="flex justify-center py-6 pb-6">
 			<div class="prose prose-sm max-w-125">
-				<h2>Life is weird. Butterflies are weirder.</h2>
-				<p>
+				<BottomSheet.Title>Life is weird. Butterflies are weirder.</BottomSheet.Title>
+				<BottomSheet.Description>
 					Somewhere out there, a butterfly is having the best day of its life. It has no meetings,
 					no unread emails and absolutely no idea what a JavaScript framework is. Honestly? It's
 					winning.
-				</p>
+				</BottomSheet.Description>
 
 				<h3>Important facts nobody asked for</h3>
 				<ul>

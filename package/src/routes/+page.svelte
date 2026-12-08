@@ -6,14 +6,27 @@
 
 <p>Testing-Lab</p>
 <div style="background-color: red; height: 10000px">
+	<BottomSheet.Root fitContent>
+		<BottomSheet.Trigger>Open location</BottomSheet.Trigger>
+
+		<BottomSheet.Sheet>
+			<BottomSheet.Handle />
+			<BottomSheet.Content>
+				<BottomSheet.Title tag="h6" style="color: blue;">hi</BottomSheet.Title>
+				<BottomSheet.Description
+					>Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa autem saepe optio. Vitae
+					optio ipsa perspiciatis rerum, repudiandae, deserunt quos quis nobis consequatur tempore
+					dicta asperiores maiores quibusdam ad officiis.</BottomSheet.Description
+				>
+			</BottomSheet.Content>
+		</BottomSheet.Sheet>
+	</BottomSheet.Root>
 	<button onclick={() => (isInnerOpen = !isInnerOpen)}>click</button>
 	<BottomSheet.Root
-		maxHeight={0.5}
-		disableBackgroundInteraction={false}
-		snapPoints={[0.5, 1]}
 		position="bottom"
-		sheetSideOffset={8}
 		fitContent
+		onopenfinish={() => console.log('Open')}
+		onclosefinish={() => console.log('close')}
 	>
 		<BottomSheet.Trigger>OPEN</BottomSheet.Trigger>
 
@@ -35,6 +48,7 @@
 		sheetSideOffset={8}
 		fitContent
 	>
+		<BottomSheet.Trigger>OPEN2</BottomSheet.Trigger>
 		<BottomSheet.Sheet style=" top: 8px; bottom: 8px;  ">
 			<BottomSheet.Content
 				style="background-color:bisque;  height: 100%;  bottom: 8px; display: flex;  flex-direction: column; align-items: center; justify-content: center; "

@@ -50,8 +50,10 @@ npm install svelte-bottom-sheet
 		<BottomSheet.Handle />
 
 		<BottomSheet.Content>
-			<h2>Meet the Sheet</h2>
-			<p>Sheets reveal useful content without taking users away from the page.</p>
+			<BottomSheet.Title>Meet the Sheet</BottomSheet.Title>
+			<BottomSheet.Description>
+				Sheets reveal useful content without taking users away from the page.
+			</BottomSheet.Description>
 		</BottomSheet.Content>
 	</BottomSheet.Sheet>
 </BottomSheet.Root>

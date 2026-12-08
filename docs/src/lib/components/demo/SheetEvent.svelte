@@ -40,8 +40,12 @@
 		<BottomSheet.Content class="px-5 pb-6">
 			<div class="mb-5 flex items-center justify-between">
 				<div>
-					<h2 class="text-lg font-semibold text-gray-900">Sheet Event Log</h2>
-					<p class="mt-1 text-sm text-gray-500">Events triggered by interacting with this sheet.</p>
+					<BottomSheet.Title class="text-lg font-semibold text-gray-900">
+						Sheet Event Log
+					</BottomSheet.Title>
+					<BottomSheet.Description class="mt-1 text-sm text-gray-500">
+						Events triggered by interacting with this sheet.
+					</BottomSheet.Description>
 				</div>
 
 				<button
