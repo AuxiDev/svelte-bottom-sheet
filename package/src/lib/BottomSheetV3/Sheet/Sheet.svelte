@@ -495,7 +495,7 @@
 	*/
 	const getPositionStyle = () => {
 		// Limit fitContent sheets to the max viewport height
-		const maxDimension = `${sheetContext.maxHeightInPx}px`;
+		const maxDimension = `${sheetContext.fitContent ? sheetContext.viewportHeight : sheetContext.maxHeightInPx}px`;
 		const offsetInPx = sheetContext.sheetOffsetInPx;
 		const dimension = sheetContext.fitContent ? 'fit-content' : '100%';
 		const sideOffset = sheetContext.sheetSideOffsetInPx;

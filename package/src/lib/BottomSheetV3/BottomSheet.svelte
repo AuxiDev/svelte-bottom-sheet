@@ -4,7 +4,7 @@
 	import { innerWidth } from 'svelte/reactivity/window';
 	import { measurementToPx } from '#lib/utils/other.js';
 	import { unregisterOpenSheet } from '#lib/BottomSheetV3/context.js';
-	import { untrack } from 'svelte';
+	import { tick, untrack } from 'svelte';
 
 	let {
 		children,
@@ -89,13 +89,12 @@
 		// when the content changes
 		const observer = new ResizeObserver(() => {
 			if (animation?.playState === 'running') return;
-
 			// Get the previous sheet size
 			const from = previousSize;
 			// Get the new sheet size
 			const to = isSide ? element.offsetWidth : element.offsetHeight;
 			previousSize = to;
-
+			maxHeightInPx = to;
 			if (from === undefined || from === to) return;
 			if (!animateFitContentHeight) return;
 
@@ -119,7 +118,9 @@
 		const isSidePosition = position === 'left' || position === 'right';
 
 		const heightLimit = viewportHeight;
-		// When fitViewport is on, limit the sheets height to the max viewport height. If it needs to fit above it, it will also get scrollable
+		// When fitViewport is on, limit the sheets height to the max viewport height. If it needs to fit above it, it will also get scrollable.
+		// Will be alter overriden by the real sheets height.
+		// In Shet.svelte for the maxHeight viewPortHeight i used. This is then just for calculating offset for animation
 		if (fitContent) {
 			return heightLimit;
 		} else if (maxHeight > 1) {
@@ -154,23 +155,53 @@
 			if (shouldOpen) {
 				onopen?.();
 				openSheet();
-			} else {
+			} else if (isSheetOpenInternal) {
 				onclose?.();
 				closeSheet();
 			}
 		});
 	});
 
-	const openSheet = () => {
+	const openSheet = async () => {
 		cancelAnimationFrame(openAnimationFrame);
+
+		// Stop having a open spam having effect
+		if (isSheetOpenInternal) {
+			return;
+		}
+
+		// Set offset for all sheets to the maxHeight in px
+		sheetOffsetInPx = maxHeightInPx + sheetSideOffset;
 
 		isSheetOpenInternal = true;
 		registerOpenSheet(sheetId);
+		await tick();
+
+		const element = sheetElement;
+		if (!isSheetOpen || !element) return;
+
+		// Calculate the start-offset based on the sheetsHeight for fitContent
+		if (fitContent) {
+			const isSide = position === 'left' || position === 'right';
+			const size = isSide ? element.offsetWidth : element.offsetHeight;
+
+			// Jump to just off-screen without a transition
+			const sign = position === 'top' || position === 'left' ? -1 : 1;
+			const transition = element.style.transition;
+
+			// The sheet is currently far more down and changing the offset would animate it.
+			// So we break it, set it to the right position so it can start animating from the right position
+			element.style.transition = 'none';
+			element.style.transform = `translate${isSide ? 'X' : 'Y'}(${sign * size}px)`;
+			// Forces browser to recalculate layout
+			element.getBoundingClientRect();
+			element.style.transition = transition;
+			maxHeightInPx = size;
+		}
+
+		sheetOffsetInPx = maxHeightInPx + sheetSideOffset;
 
 		openAnimationFrame = requestAnimationFrame(() => {
-			// Don't apply an opening position after a newer close request.
-			if (!isSheetOpen) return;
-
 			sheetOffsetInPx = maxHeightInPx - startHeightInPx;
 		});
 	};
@@ -197,6 +228,9 @@
 		},
 		get closeThreshold() {
 			return convertedCloseTreshold;
+		},
+		get viewportHeight() {
+			return viewportHeight;
 		},
 		get isClosingDisabled() {
 			return disableClosing;

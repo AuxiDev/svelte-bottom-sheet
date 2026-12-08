@@ -1,12 +1,22 @@
 <script lang="ts">
 	import * as BottomSheet from '#lib';
+	import { onMount } from 'svelte';
 
 	let isInnerOpen = $state(false);
+
+	let text = $state('');
+
+	onMount(() => {
+		setTimeout(() => {
+			text =
+				"It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).";
+		}, 4000);
+	});
 </script>
 
 <p>Testing-Lab</p>
 <div style="background-color: red; height: 10000px">
-	<BottomSheet.Root fitContent>
+	<BottomSheet.Root>
 		<BottomSheet.Trigger>Open location</BottomSheet.Trigger>
 
 		<BottomSheet.Sheet>
@@ -36,6 +46,8 @@
 			>
 			<BottomSheet.Content style="background-color: white;  width: 100%;   ">
 				<p>hi</p>
+				{text}
+
 				<button onclick={() => (isInnerOpen = !isInnerOpen)}>click</button>
 			</BottomSheet.Content>
 		</BottomSheet.Sheet>
@@ -46,7 +58,6 @@
 		bind:isSheetOpen={isInnerOpen}
 		position="left"
 		sheetSideOffset={8}
-		fitContent
 	>
 		<BottomSheet.Trigger>OPEN2</BottomSheet.Trigger>
 		<BottomSheet.Sheet style=" top: 8px; bottom: 8px;  ">

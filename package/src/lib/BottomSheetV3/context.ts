@@ -6,6 +6,7 @@ export interface SheetContextType {
 	maxHeightInPx: number;
 	isSheetOpenInternal: boolean;
 	sheetOffsetInPx: number;
+	viewportHeight: number;
 
 	// Features
 	isClosingDisabled: boolean;
